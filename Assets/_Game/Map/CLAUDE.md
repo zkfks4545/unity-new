@@ -7,6 +7,8 @@
 
 ## 2. 만드는 것
 
+- `MapData`: 맵 1개의 글자 지도와 칸 크기
+- `MapValidator`: 맵 오류 찾기, 길 순서와 꺾이는 칸 계산. 칸 좌표의 y는 위쪽부터 센다.
 - `MapBuilder`: 글자 지도를 읽어 바닥 타일과 웨이포인트를 만든다.
 - `Prefabs/Map.prefab`과 바닥 타일 프리팹
 - 맵 전체가 보이는 카메라 위치
@@ -35,6 +37,6 @@
 
 ## 6. 지금 상태
 
-- 완료: `MapBuilder` 뼈대 (`Waypoints`는 비어 있고 `TryGetBuildCell`은 항상 false)
-- 남은 일: 글자 지도, 타일 생성, 웨이포인트, 놓을 자리, 카메라, 프리팹, 테스트 씬
+- 완료: 1단계 `MapData`, `MapTileType`, `MapValidator` (맵 검사와 길 순서 계산 시험 통과), `MapBuilder` 뼈대 (`Waypoints`는 비어 있고 `TryGetBuildCell`은 항상 false)
+- 남은 일: 2단계 `MapBuilder`와 타일 프리팹, 테스트 씬 → 맵툴 → 맵 3개와 카메라 → `Map.prefab`
 - 알려진 버그: 없음
