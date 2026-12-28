@@ -32,7 +32,8 @@ public class MapGridView : VisualElement
         return "map-tile--" + type.ToString().ToLowerInvariant();
     }
 
-    public void Show(IReadOnlyList<string> rows)
+    /// <summary>맵을 그리고, 웨이포인트 칸에 1부터 순서대로 번호를 표시한다.</summary>
+    public void Show(IReadOnlyList<string> rows, IReadOnlyList<Vector2Int> waypointCells)
     {
         int newWidth = MapDataEditing.GetWidth(rows);
         if (newWidth != width || rows.Count != height)
@@ -47,6 +48,12 @@ public class MapGridView : VisualElement
                 bool exists = rows[y] != null && x < rows[y].Length;
                 UpdateCell(cells[y * width + x], exists ? rows[y][x] : '?');
             }
+        }
+
+        for (int i = 0; i < waypointCells.Count; i++)
+        {
+            Vector2Int waypoint = waypointCells[i];
+            cells[waypoint.y * width + waypoint.x].text = (i + 1).ToString();
         }
     }
 

@@ -32,6 +32,7 @@ public class MapDataWindow : EditorWindow
     private ObjectField mapField;
     private MapGridView grid;
     private Label status;
+    private Label waypointStatus;
     private Button saveButton;
     private VisualElement changeTracker;
     private int strokeUndoGroup;
@@ -76,6 +77,10 @@ public class MapDataWindow : EditorWindow
         grid.StrokeEnded += EndStroke;
         scroll.Add(grid);
         rootVisualElement.Add(scroll);
+
+        waypointStatus = new Label { name = "waypointStatus" };
+        waypointStatus.AddToClassList("waypoint-status");
+        rootVisualElement.Add(waypointStatus);
 
         changeTracker = new VisualElement();
         rootVisualElement.Add(changeTracker);
@@ -253,8 +258,19 @@ public class MapDataWindow : EditorWindow
 
         bool hasMap = map != null;
         bool isDirty = hasMap && EditorUtility.IsDirty(map);
-        grid.Show(hasMap ? map.Rows : Array.Empty<string>());
+        ShowGrid(hasMap ? map.Rows : Array.Empty<string>());
+        waypointStatus.visible = hasMap;
         saveButton.SetEnabled(isDirty);
         status.text = !hasMap ? "맵을 고르거나 새로 만드세요." : isDirty ? "저장 안 됨" : "저장됨";
+    }
+
+    private void ShowGrid(IReadOnlyList<string> rows)
+    {
+        // 게임과 같은 계산을 쓰므로 번호 순서가 적이 지나가는 순서와 같다.
+        IReadOnlyList<Vector2Int> waypointCells = MapValidator.Validate(rows).WaypointCells;
+        grid.Show(rows, waypointCells);
+        waypointStatus.text = waypointCells.Count > 0
+            ? $"웨이포인트 {waypointCells.Count}개"
+            : "시작지점부터 도착지점까지 길이 완성되면 웨이포인트 번호가 나옵니다.";
     }
 }
