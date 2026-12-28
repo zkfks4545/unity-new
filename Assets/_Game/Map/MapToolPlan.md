@@ -23,6 +23,7 @@ Unity 안의 **맵 데이터 창**에서 칸을 칠하듯 맵을 그리고, 저�
 | `MapValidator` | 맵 오류 찾기, 길 순서와 웨이포인트 계산 | `Scripts` |
 | `MapBuilder` | 타일 생성, 길 좌표, 놓을 자리 (뼈대 있음) | `Scripts` |
 | `MapDataWindow` | 맵 데이터 창 | `Scripts/Editor` |
+| `MapClickTester` | `Test_Map`에서 클릭으로 놓을 자리 확인 | `Scripts` |
 | 바닥 타일, `Map.prefab` | 다섯 가지 타일과 최종 결과물 | `Prefabs` |
 | `Map01`~`Map03` | 맵 에셋 | `Data` |
 | `Test_Map` | 테스트 씬 | `Scenes` |
@@ -102,7 +103,7 @@ XX....##E
   - 완료 기준: 코드를 열지 않고 맵을 만들고 시험한다.
 - [ ] **5단계 · 맵 작업**: 맵 3개 제작, 카메라 맞추기
   - 완료 기준: 세 맵 모두 검사를 통과하고 화면에 다 들어온다.
-- [ ] **6단계 · 마무리**: `Map.prefab`, `Map/CLAUDE.md` 갱신, PR
+- [ ] **6단계 · 마무리**: `Map.prefab` 확인 (프리팹은 먼저 만듦), `Map/CLAUDE.md` 갱신, PR
   - 완료 기준: 빈 씬에 프리팹만 놓아도 동작한다.
 
 ## 7. 만들 맵

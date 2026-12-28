@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 91829507}
   - component: {fileID: 91829506}
+  - component: {fileID: 91829508}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -216,7 +217,36 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
---- !u!1 &468206124
+--- !u!114 &91829508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 91829505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
+--- !u!1 &1030153310
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -224,40 +254,34 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 468206126}
-  - component: {fileID: 468206125}
+  - component: {fileID: 1030153312}
+  - component: {fileID: 1030153311}
   m_Layer: 0
-  m_Name: MapBuilder
+  m_Name: MapClickTester
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &468206125
+--- !u!114 &1030153311
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 468206124}
+  m_GameObject: {fileID: 1030153310}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89a06e4ab709b1543af1a102b3f1f83f, type: 3}
+  m_Script: {fileID: 11500000, guid: 2cf7cbb29602f55409638682cf9c5b2c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MapBuilder
-  map: {fileID: 11400000, guid: 811a2d8473a554d4fbfeb2bdf1a1d650, type: 2}
-  startTile: {fileID: 6166499754520064114, guid: 51a4b54d7935e684a98b7137b480eedf, type: 3}
-  endTile: {fileID: 6826316941179377047, guid: 8bb3572f6e90daf43bc6d79c1b3c1380, type: 3}
-  pathTile: {fileID: 8301518090338159794, guid: 17518788511650d4abe83ca0fff30dcd, type: 3}
-  buildableTile: {fileID: 7429514433150655481, guid: 24afb7dc96130ef4fb8494bc30f25ea9, type: 3}
-  blockedTile: {fileID: 2244210917023310, guid: aa54e95bab879a04788270c509cb57ed, type: 3}
---- !u!4 &468206126
+  m_EditorClassIdentifier: Assembly-CSharp::MapClickTester
+--- !u!4 &1030153312
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 468206124}
+  m_GameObject: {fileID: 1030153310}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -358,10 +382,68 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &4361283388063570984
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3559067753804395867, guid: a3a948eda61662445bbcb006d044e583, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3559067753804395867, guid: a3a948eda61662445bbcb006d044e583, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3559067753804395867, guid: a3a948eda61662445bbcb006d044e583, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3559067753804395867, guid: a3a948eda61662445bbcb006d044e583, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3559067753804395867, guid: a3a948eda61662445bbcb006d044e583, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3559067753804395867, guid: a3a948eda61662445bbcb006d044e583, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3559067753804395867, guid: a3a948eda61662445bbcb006d044e583, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3559067753804395867, guid: a3a948eda61662445bbcb006d044e583, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3559067753804395867, guid: a3a948eda61662445bbcb006d044e583, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3559067753804395867, guid: a3a948eda61662445bbcb006d044e583, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6011332523841068508, guid: a3a948eda61662445bbcb006d044e583, type: 3}
+      propertyPath: m_Name
+      value: Map
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3a948eda61662445bbcb006d044e583, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1418046071}
   - {fileID: 91829507}
-  - {fileID: 468206126}
+  - {fileID: 4361283388063570984}
+  - {fileID: 1030153312}
