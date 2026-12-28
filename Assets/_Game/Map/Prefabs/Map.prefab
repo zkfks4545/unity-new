@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6011332523841068508
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3559067753804395867}
+  - component: {fileID: 6489115063599051557}
+  m_Layer: 0
+  m_Name: Map
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3559067753804395867
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6011332523841068508}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6489115063599051557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6011332523841068508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89a06e4ab709b1543af1a102b3f1f83f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MapBuilder
+  map: {fileID: 11400000, guid: 811a2d8473a554d4fbfeb2bdf1a1d650, type: 2}
+  startTile: {fileID: 6166499754520064114, guid: 51a4b54d7935e684a98b7137b480eedf, type: 3}
+  endTile: {fileID: 6826316941179377047, guid: 8bb3572f6e90daf43bc6d79c1b3c1380, type: 3}
+  pathTile: {fileID: 8301518090338159794, guid: 17518788511650d4abe83ca0fff30dcd, type: 3}
+  buildableTile: {fileID: 7429514433150655481, guid: 24afb7dc96130ef4fb8494bc30f25ea9, type: 3}
+  blockedTile: {fileID: 2244210917023310, guid: aa54e95bab879a04788270c509cb57ed, type: 3}

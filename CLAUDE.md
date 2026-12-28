@@ -68,7 +68,7 @@ event Action<int> GoldChanged;
 event Action<int> LivesChanged;
 ```
 
-**놓을 자리** (맵 → 타워): 풀밭 칸에만 설치한다. 길과 이미 설치된 칸은 불가
+**놓을 자리** (맵 → 타워): 타워 설치 타일(`.`)에만 설치한다. 시작지점, 도착지점, 길, 설치불가 타일, 맵 밖, 이미 설치된 칸은 불가
 
 ```csharp
 // MapBuilder
@@ -123,7 +123,7 @@ event Action AllWavesCleared;                // WaveSpawner → GameManager
 - 실행 중에 찾아야 하면 타입으로 찾는다: `FindAnyObjectByType<MapBuilder>()`. `GameObject.Find("이름")`은 쓰지 않는다. `FindFirstObjectByType`은 이 Unity 버전에서 사용 중단됐다.
 - 입력은 `UnityEngine.InputSystem`을 쓴다. 예전 `Input.GetKeyDown`은 이 프로젝트 설정에서 오류가 난다.
 - 프리팹은 `Main` 씬에 놓기만 하면 동작하도록, 필요한 대상을 스스로 찾게 만든다.
-- 지도 글자: `.` 풀밭, `#` 길, `S` 출발, `E` 기지
+- 지도 글자: `S` 시작지점, `E` 도착지점, `#` 길, `.` 타워 설치 타일, `X` 타워 설치불가 타일
 
 ## 폴더와 에셋 규칙
 
