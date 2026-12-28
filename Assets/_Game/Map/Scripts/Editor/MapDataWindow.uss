@@ -23,6 +23,19 @@
     margin-left: 6px;
 }
 
+.name-field {
+    width: 150px;
+}
+
+.name-field > Label {
+    min-width: 40px;
+}
+
+.new-map-message {
+    color: rgb(255, 130, 110);
+    margin-left: 6px;
+}
+
 .size-field {
     width: 90px;
 }

@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Text.RegularExpressions;
 using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEditor.UIElements;
@@ -31,6 +33,8 @@ public class MapDataWindow : EditorWindow
     private readonly List<Button> brushButtons = new List<Button>();
     private ObjectField mapField;
     private MapGridView grid;
+    private TextField newNameField;
+    private Label newMapMessage;
     private Label status;
     private Label waypointStatus;
     private Button saveButton;
@@ -124,9 +128,16 @@ public class MapDataWindow : EditorWindow
     private VisualElement CreateNewMapBar()
     {
         VisualElement bar = CreateBar();
+        newNameField = new TextField("새 맵") { name = "newName", value = GetNextMapName() };
+        newNameField.AddToClassList("name-field");
+        bar.Add(newNameField);
         bar.Add(CreateSizeField("가로", newWidth, value => newWidth = value));
         bar.Add(CreateSizeField("세로", newHeight, value => newHeight = value));
         bar.Add(new Button(CreateMap) { name = "newButton", text = "새로 만들기" });
+
+        newMapMessage = new Label { name = "newMapMessage" };
+        newMapMessage.AddToClassList("new-map-message");
+        bar.Add(newMapMessage);
         return bar;
     }
 
@@ -182,29 +193,43 @@ public class MapDataWindow : EditorWindow
         }
     }
 
+    // 파일 저장 창은 '바꾸기'를 고르면 기존 파일을 지울 수 있어서 이름을 직접 받는다.
     private void CreateMap()
     {
-        string path = EditorUtility.SaveFilePanelInProject(
-            "새 맵 만들기", GetNextMapName(), "asset", "맵 이름을 정하세요.", DataFolder);
-        if (string.IsNullOrEmpty(path))
+        string mapName = newNameField.value.Trim();
+        string path = GetMapPath(mapName);
+
+        if (!Regex.IsMatch(mapName, "^[A-Za-z0-9_]+$"))
         {
+            newMapMessage.text = "이름은 영어, 숫자, _로 적으세요.";
             return;
         }
 
-        // 덮어쓰면 그 맵을 쓰던 씬의 연결이 끊긴다.
-        if (AssetDatabase.LoadMainAssetAtPath(path) != null)
+        if (IsUsed(path))
         {
-            EditorUtility.DisplayDialog("새 맵 만들기", "같은 이름의 에셋이 있습니다. 다른 이름을 쓰세요.", "확인");
+            newMapMessage.text = $"{mapName}은(는) 이미 있습니다. 다른 이름을 쓰세요.";
             return;
         }
 
         SetMap(MapDataEditing.Create(path, newWidth, newHeight));
+        newNameField.value = GetNextMapName();
+        newMapMessage.text = string.Empty;
+    }
+
+    private static string GetMapPath(string mapName)
+    {
+        return $"{DataFolder}/{mapName}.asset";
+    }
+
+    private static bool IsUsed(string path)
+    {
+        return File.Exists(path) || AssetDatabase.LoadMainAssetAtPath(path) != null;
     }
 
     private static string GetNextMapName()
     {
         int number = 1;
-        while (AssetDatabase.LoadMainAssetAtPath($"{DataFolder}/Map{number:00}.asset") != null)
+        while (IsUsed(GetMapPath($"Map{number:00}")))
         {
             number++;
         }
