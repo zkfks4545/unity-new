@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -28,6 +29,56 @@ public static class MapDataEditing
         AssetDatabase.CreateAsset(map, assetPath);
         AssetDatabase.SaveAssetIfDirty(map);
         return map;
+    }
+
+    /// <summary>창에 보이는 내용 그대로 새 맵 에셋을 만든다. 원본은 바꾸지 않는다.</summary>
+    public static MapData Duplicate(MapData source, string assetPath)
+    {
+        MapData copy = UnityEngine.Object.Instantiate(source);
+        AssetDatabase.CreateAsset(copy, assetPath);
+        AssetDatabase.SaveAssetIfDirty(copy);
+        return copy;
+    }
+
+    /// <summary>왼쪽 위를 기준으로 크기를 바꾼다. 늘어난 칸은 타워 설치 타일이 된다.</summary>
+    public static void Resize(MapData map, int width, int height)
+    {
+        width = Mathf.Clamp(width, MinSize, MaxSize);
+        height = Mathf.Clamp(height, MinSize, MaxSize);
+
+        char[][] oldRows = ReadRows(map.Rows);
+        var rows = new char[height][];
+        for (int y = 0; y < height; y++)
+        {
+            rows[y] = NewRow(width);
+            if (y < oldRows.Length)
+            {
+                Array.Copy(oldRows[y], rows[y], Mathf.Min(width, oldRows[y].Length));
+            }
+        }
+
+        var serializedMap = new SerializedObject(map);
+        WriteRows(serializedMap, rows);
+        serializedMap.ApplyModifiedProperties();
+    }
+
+    /// <summary>크기를 바꾸면 잘려 나갈 칸 중에서 설치 타일이 아닌 칸의 수.</summary>
+    public static int CountLostCells(IReadOnlyList<string> rows, int width, int height)
+    {
+        int count = 0;
+        for (int y = 0; y < rows.Count; y++)
+        {
+            for (int x = 0; x < (rows[y]?.Length ?? 0); x++)
+            {
+                bool isCut = x >= width || y >= height;
+                if (isCut && rows[y][x] != MapTile.ToSymbol(MapTileType.Buildable))
+                {
+                    count++;
+                }
+            }
+        }
+
+        return count;
     }
 
     /// <summary>한 칸을 칠한다. 시작과 도착은 하나뿐이므로 이전 칸은 설치 타일로 바뀐다.</summary>

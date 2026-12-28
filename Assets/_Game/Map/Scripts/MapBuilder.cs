@@ -43,7 +43,8 @@ public class MapBuilder : MonoBehaviour
         height = map.Rows.Count;
         cellSize = map.CellSize;
 
-        BuildTiles();
+        CreateTiles(map, transform);
+        CollectFreeCells();
 
         foreach (Vector2Int cell in result.WaypointCells)
         {
@@ -71,27 +72,38 @@ public class MapBuilder : MonoBehaviour
         freeCells.Remove(WorldToCell(cellCenter));
     }
 
-    private void BuildTiles()
+    /// <summary>맵의 모든 타일을 parent 아래에 만든다. 맵 데이터 창의 미리보기도 함께 쓴다.</summary>
+    public void CreateTiles(MapData source, Transform parent)
+    {
+        int columns = source.Rows[0].Length;
+        int lines = source.Rows.Count;
+
+        for (int y = 0; y < lines; y++)
+        {
+            for (int x = 0; x < columns; x++)
+            {
+                MapTile.TryParse(source.Rows[y][x], out MapTileType type);
+                Vector3 position = CellToLocal(new Vector2Int(x, y), columns, lines, source.CellSize);
+                CreateTile(type, $"{type} ({x}, {y})", position, source.CellSize, parent);
+            }
+        }
+    }
+
+    private void CollectFreeCells()
     {
         for (int y = 0; y < height; y++)
         {
             for (int x = 0; x < width; x++)
             {
-                // 검사를 통과한 맵이므로 모르는 글자는 없다.
-                MapTile.TryParse(map.Rows[y][x], out MapTileType type);
-                var cell = new Vector2Int(x, y);
-
-                if (type == MapTileType.Buildable)
+                if (MapTile.TryParse(map.Rows[y][x], out MapTileType type) && type == MapTileType.Buildable)
                 {
-                    freeCells.Add(cell);
+                    freeCells.Add(new Vector2Int(x, y));
                 }
-
-                CreateTile(type, cell);
             }
         }
     }
 
-    private void CreateTile(MapTileType type, Vector2Int cell)
+    private void CreateTile(MapTileType type, string tileName, Vector3 localPosition, float size, Transform parent)
     {
         GameObject prefab = GetTilePrefab(type);
         if (prefab == null)
@@ -100,10 +112,10 @@ public class MapBuilder : MonoBehaviour
             return;
         }
 
-        GameObject tile = Instantiate(prefab, transform);
-        tile.name = $"{type} ({cell.x}, {cell.y})";
-        tile.transform.localPosition = CellToLocal(cell);
-        tile.transform.localScale *= cellSize;
+        GameObject tile = Instantiate(prefab, parent);
+        tile.name = tileName;
+        tile.transform.localPosition = localPosition;
+        tile.transform.localScale *= size;
     }
 
     private GameObject GetTilePrefab(MapTileType type)
@@ -120,16 +132,16 @@ public class MapBuilder : MonoBehaviour
     }
 
     // 지도의 첫 줄(y = 0)이 화면 위쪽, 즉 z가 가장 큰 줄이 된다.
-    private Vector3 CellToLocal(Vector2Int cell)
+    private static Vector3 CellToLocal(Vector2Int cell, int columns, int lines, float size)
     {
-        float x = (cell.x - (width - 1) * 0.5f) * cellSize;
-        float z = ((height - 1) * 0.5f - cell.y) * cellSize;
+        float x = (cell.x - (columns - 1) * 0.5f) * size;
+        float z = ((lines - 1) * 0.5f - cell.y) * size;
         return new Vector3(x, 0f, z);
     }
 
     private Vector3 CellToWorld(Vector2Int cell)
     {
-        return transform.TransformPoint(CellToLocal(cell));
+        return transform.TransformPoint(CellToLocal(cell, width, height, cellSize));
     }
 
     private Vector2Int WorldToCell(Vector3 worldPosition)

@@ -7,8 +7,12 @@ using UnityEngine.UIElements;
 public class MapGridView : VisualElement
 {
     private const string UnknownClass = "map-cell--unknown";
+    private const string ErrorClass = "map-cell--error";
+    private const float LineWidth = 3f;
 
     private readonly List<Label> cells = new List<Label>();
+    private readonly VisualElement pathLine = new VisualElement { pickingMode = PickingMode.Ignore };
+    private IReadOnlyList<Vector2Int> waypoints = Array.Empty<Vector2Int>();
     private int width;
     private int height;
     private bool isDrawing;
@@ -17,6 +21,8 @@ public class MapGridView : VisualElement
     public MapGridView()
     {
         AddToClassList("map-grid");
+        pathLine.AddToClassList("map-path-line");
+        pathLine.generateVisualContent += DrawPathLine;
         RegisterCallback<PointerDownEvent>(OnPointerDown);
         RegisterCallback<PointerMoveEvent>(OnPointerMove);
         RegisterCallback<PointerUpEvent>(OnPointerUp);
@@ -32,8 +38,8 @@ public class MapGridView : VisualElement
         return "map-tile--" + type.ToString().ToLowerInvariant();
     }
 
-    /// <summary>맵을 그리고, 웨이포인트 칸에 1부터 순서대로 번호를 표시한다.</summary>
-    public void Show(IReadOnlyList<string> rows, IReadOnlyList<Vector2Int> waypointCells)
+    /// <summary>맵을 그리고, 웨이포인트의 번호와 선, 잘못된 칸을 표시한다.</summary>
+    public void Show(IReadOnlyList<string> rows, MapValidationResult result)
     {
         int newWidth = MapDataEditing.GetWidth(rows);
         if (newWidth != width || rows.Count != height)
@@ -50,11 +56,21 @@ public class MapGridView : VisualElement
             }
         }
 
-        for (int i = 0; i < waypointCells.Count; i++)
+        waypoints = result.WaypointCells;
+        for (int i = 0; i < waypoints.Count; i++)
         {
-            Vector2Int waypoint = waypointCells[i];
-            cells[waypoint.y * width + waypoint.x].text = (i + 1).ToString();
+            GetCell(waypoints[i]).text = (i + 1).ToString();
         }
+
+        foreach (MapError error in result.Errors)
+        {
+            if (error.Cell.HasValue)
+            {
+                GetCell(error.Cell.Value).AddToClassList(ErrorClass);
+            }
+        }
+
+        pathLine.MarkDirtyRepaint();
     }
 
     private void BuildCells(int newWidth, int newHeight)
@@ -78,6 +94,34 @@ public class MapGridView : VisualElement
                 cells.Add(cell);
             }
         }
+
+        Add(pathLine);
+    }
+
+    private Label GetCell(Vector2Int cell)
+    {
+        return cells[cell.y * width + cell.x];
+    }
+
+    private void DrawPathLine(MeshGenerationContext context)
+    {
+        if (waypoints.Count < 2)
+        {
+            return;
+        }
+
+        var cellSize = new Vector2(contentRect.width / width, contentRect.height / height);
+        Painter2D painter = context.painter2D;
+        painter.strokeColor = new Color(1f, 1f, 1f, 0.35f);
+        painter.lineWidth = LineWidth;
+        painter.BeginPath();
+        painter.MoveTo((waypoints[0] + Vector2.one * 0.5f) * cellSize);
+        for (int i = 1; i < waypoints.Count; i++)
+        {
+            painter.LineTo((waypoints[i] + Vector2.one * 0.5f) * cellSize);
+        }
+
+        painter.Stroke();
     }
 
     private static void UpdateCell(Label cell, char symbol)
@@ -89,6 +133,7 @@ public class MapGridView : VisualElement
         }
 
         cell.EnableInClassList(UnknownClass, !isKnown);
+        cell.RemoveFromClassList(ErrorClass);
 
         bool showsSymbol = !isKnown || type == MapTileType.Start || type == MapTileType.End;
         cell.text = showsSymbol ? symbol.ToString() : string.Empty;

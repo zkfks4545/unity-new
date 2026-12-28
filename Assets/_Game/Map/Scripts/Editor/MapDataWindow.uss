@@ -24,16 +24,17 @@
 }
 
 .name-field {
-    width: 150px;
+    width: 160px;
 }
 
 .name-field > Label {
     min-width: 40px;
 }
 
-.new-map-message {
-    color: rgb(255, 130, 110);
-    margin-left: 6px;
+.map-message {
+    flex-shrink: 0;
+    margin-bottom: 4px;
+    color: rgb(255, 200, 60);
 }
 
 .size-field {
@@ -65,9 +66,31 @@
     flex-grow: 1;
 }
 
-.waypoint-status {
+.map-summary {
     flex-shrink: 0;
     margin-top: 6px;
+}
+
+.map-summary--error {
+    color: rgb(255, 110, 90);
+    -unity-font-style: bold;
+}
+
+.map-errors {
+    flex-shrink: 0;
+    max-height: 80px;
+}
+
+.map-errors--hidden {
+    display: none;
+}
+
+.map-path-line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
 }
 
 .map-grid {
@@ -114,4 +137,9 @@
 
 .map-cell--unknown {
     background-color: rgb(200, 40, 40);
+}
+
+.map-cell--error {
+    border-width: 4px;
+    border-color: rgb(255, 40, 30);
 }
